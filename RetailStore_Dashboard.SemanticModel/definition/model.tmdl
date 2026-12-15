@@ -1,0 +1,20 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-IN
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_QueryOrder = ["retail_store_sales"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table retail_store_sales
+ref table DateTableTemplate_9bc6844b-5760-4303-ac73-b5807817bb6a
+ref table LocalDateTable_306f934e-4662-4de5-9515-f1e7963bf525
+
+ref cultureInfo en-US
+
