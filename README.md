@@ -6,7 +6,10 @@ Sales analysis of a retail store. Data is cleaned with Python (Pandas) and shown
 
 - 12,575 transactions, from 1 January 2022 to 18 January 2025.
 - 8 categories and 2 sales channels (Online, In-store).
-- The data has no cost or profit, region, or subcategory fields.
+- The data has no cost or profit, region, subcategory, discount amount, or target fields.
+- `Discount Applied` is only a Yes/No flag. About one third of rows are Unknown.
+- There are only 25 customer IDs, and each has 465 to 544 transactions. Every customer is a repeat customer, so new versus repeat analysis would not be useful.
+- Each Transaction ID appears once, so one row is one transaction.
 
 ## Cleaning rules (`Data_cleaner.ipynb`)
 

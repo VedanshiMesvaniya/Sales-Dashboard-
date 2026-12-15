@@ -1,18 +1,18 @@
 {
   "name": "Sales Navy Lavender",
   "dataColors": [
-    "#8064B5",
-    "#64B6E8",
-    "#B9AED8",
-    "#D36AA8",
-    "#29283F",
-    "#C58A45",
-    "#2E8B70",
-    "#777487"
+    "#8066B3",
+    "#78A8D8",
+    "#5D9F96",
+    "#C987A8",
+    "#B9A7D8",
+    "#29263F",
+    "#777382",
+    "#C58A45"
   ],
   "background": "#FFFFFF",
-  "foreground": "#29283F",
-  "tableAccent": "#8064B5",
+  "foreground": "#292735",
+  "tableAccent": "#8066B3",
   "good": "#2E8B70",
   "neutral": "#C58A45",
   "bad": "#C45C68",
@@ -20,22 +20,22 @@
     "title": {
       "fontSize": 14,
       "fontFace": "Segoe UI Semibold",
-      "color": "#29283F"
+      "color": "#292735"
     },
     "header": {
       "fontSize": 12,
       "fontFace": "Segoe UI Semibold",
-      "color": "#29283F"
+      "color": "#292735"
     },
     "label": {
       "fontSize": 10,
       "fontFace": "Segoe UI",
-      "color": "#29283F"
+      "color": "#777382"
     },
     "callout": {
-      "fontSize": 24,
+      "fontSize": 26,
       "fontFace": "Segoe UI Semibold",
-      "color": "#29283F"
+      "color": "#292735"
     }
   },
   "visualStyles": {
@@ -45,7 +45,7 @@
           {
             "color": {
               "solid": {
-                "color": "#F3F1F8"
+                "color": "#F3F0F8"
               }
             },
             "transparency": 0
@@ -55,7 +55,7 @@
           {
             "color": {
               "solid": {
-                "color": "#F3F1F8"
+                "color": "#F3F0F8"
               }
             }
           }
@@ -80,10 +80,10 @@
             "show": true,
             "color": {
               "solid": {
-                "color": "#E4E0EB"
+                "color": "#E3DFEB"
               }
             },
-            "radius": 8
+            "radius": 10
           }
         ],
         "dropShadow": [
@@ -95,7 +95,7 @@
           {
             "labelColor": {
               "solid": {
-                "color": "#777487"
+                "color": "#777382"
               }
             },
             "gridlineShow": false
@@ -105,12 +105,12 @@
           {
             "labelColor": {
               "solid": {
-                "color": "#777487"
+                "color": "#777382"
               }
             },
             "gridlineColor": {
               "solid": {
-                "color": "#E4E0EB"
+                "color": "#E3DFEB"
               }
             }
           }
