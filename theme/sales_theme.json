@@ -1,0 +1,121 @@
+{
+  "name": "Sales Navy Lavender",
+  "dataColors": [
+    "#8064B5",
+    "#64B6E8",
+    "#B9AED8",
+    "#D36AA8",
+    "#29283F",
+    "#C58A45",
+    "#2E8B70",
+    "#777487"
+  ],
+  "background": "#FFFFFF",
+  "foreground": "#29283F",
+  "tableAccent": "#8064B5",
+  "good": "#2E8B70",
+  "neutral": "#C58A45",
+  "bad": "#C45C68",
+  "textClasses": {
+    "title": {
+      "fontSize": 14,
+      "fontFace": "Segoe UI Semibold",
+      "color": "#29283F"
+    },
+    "header": {
+      "fontSize": 12,
+      "fontFace": "Segoe UI Semibold",
+      "color": "#29283F"
+    },
+    "label": {
+      "fontSize": 10,
+      "fontFace": "Segoe UI",
+      "color": "#29283F"
+    },
+    "callout": {
+      "fontSize": 24,
+      "fontFace": "Segoe UI Semibold",
+      "color": "#29283F"
+    }
+  },
+  "visualStyles": {
+    "page": {
+      "*": {
+        "background": [
+          {
+            "color": {
+              "solid": {
+                "color": "#F3F1F8"
+              }
+            },
+            "transparency": 0
+          }
+        ],
+        "outspace": [
+          {
+            "color": {
+              "solid": {
+                "color": "#F3F1F8"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "*": {
+      "*": {
+        "background": [
+          {
+            "show": true,
+            "color": {
+              "solid": {
+                "color": "#FFFFFF"
+              }
+            },
+            "transparency": 0
+          }
+        ],
+        "border": [
+          {
+            "show": true,
+            "color": {
+              "solid": {
+                "color": "#E4E0EB"
+              }
+            },
+            "radius": 8
+          }
+        ],
+        "dropShadow": [
+          {
+            "show": false
+          }
+        ],
+        "categoryAxis": [
+          {
+            "labelColor": {
+              "solid": {
+                "color": "#777487"
+              }
+            },
+            "gridlineShow": false
+          }
+        ],
+        "valueAxis": [
+          {
+            "labelColor": {
+              "solid": {
+                "color": "#777487"
+              }
+            },
+            "gridlineColor": {
+              "solid": {
+                "color": "#E4E0EB"
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+}

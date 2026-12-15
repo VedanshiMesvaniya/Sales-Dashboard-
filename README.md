@@ -48,6 +48,8 @@ Dates in the CSV are day-month-year.
 
 A redesign is in progress: data model, theme, and new report pages.
 
+To apply the new colors, open the report and select **View > Themes > Browse for themes**, then choose `theme/sales_theme.json`.
+
 ## How to use
 
 1. Install the Python packages: `pip install pandas openpyxl jupyter`.
@@ -65,6 +67,7 @@ Sales-Dashboard-/
 ├── retail_store_sales.xlsx      # Cleaned data used by Power BI
 ├── archive.zip                  # Copy of the raw data
 ├── RetailStore_Dashboard.pbix   # Power BI report
+├── theme/sales_theme.json       # Power BI colors and fonts
 ├── LICENSE
 └── README.md
 ```
