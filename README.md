@@ -1,106 +1,79 @@
-Retail Sales Analysis Dashboard
+# Retail Sales Analysis Dashboard
 
---Project Overview--
+Sales analysis of a retail store. Data is cleaned with Python (Pandas) and shown in Power BI.
 
-This project focuses on analyzing retail store sales data to uncover business insights. The data was first cleaned and preprocessed using Python (Pandas), then visualized in Power BI to create an interactive dashboard showing revenue performance, customer behavior, and sales trends.
+## Data
 
---Objectives--
+- 12,575 transactions, from 1 January 2022 to 18 January 2025.
+- 8 categories and 2 sales channels (Online, In-store).
+- The data has no cost or profit, region, or subcategory fields.
 
-Clean and transform raw retail data using Python.
+## Cleaning rules (`Data_cleaner.ipynb`)
 
-Analyze and visualize sales trends by month, category, payment method, and location.
+A missing value is filled only when other columns prove it.
 
-Enable users to interact with the dashboard through year-based filtering.
+| Field | Missing rows | Rule |
+|---|---:|---|
+| Price Per Unit | 609 | Total Spent / Quantity |
+| Item | 1,213 | Matched by category and price |
+| Quantity and Total Spent | 604 | Left blank |
+| Discount Applied | 4,199 | Left blank; `Discount Status` shows "Unknown" |
 
-Provide clear business insights to support data-driven decision-making.
+Dates in the CSV are day-month-year.
 
+## Key results
 
+| Year | Revenue |
+|---|---:|
+| 2022 | 510,329.5 |
+| 2023 | 491,312.0 |
+| 2024 | 524,881.0 |
+| 2025 (1 to 18 January) | 25,548.5 |
+| **Total** | **1,552,071.0** |
 
---Workflow--
+- Units sold: 66,276.
+- Revenue and units do not include the 604 rows with unknown values.
+- January is the strongest month: about 17% above the average month (2022 to 2024).
+- Cash is the top payment method: 537,710 revenue and 4,310 transactions.
+- Online revenue (791,401) is higher than In-store (760,670). In-store was slightly higher in 2023.
+- Butchers is the top category by revenue (208,118).
+- Item_25_FUR is the top item by revenue (25,625).
 
+## Current report (`RetailStore_Dashboard.pbix`)
 
-Data Cleaning (Python):
+- Monthly revenue trend. It adds the same month of all years together.
+- Revenue by category, payment method and channel.
+- Total revenue and total units cards.
+- Year filter.
 
-Removed missing values and duplicates.
+A redesign is in progress: data model, theme, and new report pages.
 
-Converted data types (e.g., date, boolean fields).
+## How to use
 
-Exported the cleaned dataset to Excel for Power BI analysis.
+1. Install the Python packages: `pip install pandas openpyxl jupyter`.
+2. Run `Data_cleaner.ipynb` to rebuild `retail_store_sales.xlsx`.
+3. Open `RetailStore_Dashboard.pbix` in Power BI Desktop.
+4. In **Transform data > Data source settings**, point the source to your copy of `retail_store_sales.xlsx`.
+5. Select **Refresh**. The saved report shows old numbers until you refresh.
 
+## Project structure
 
-Data Visualization (Power BI):
+```text
+Sales-Dashboard-/
+├── Data_cleaner.ipynb           # Cleaning steps and checks
+├── retail_store_sales.csv       # Raw data
+├── retail_store_sales.xlsx      # Cleaned data used by Power BI
+├── archive.zip                  # Copy of the raw data
+├── RetailStore_Dashboard.pbix   # Power BI report
+├── LICENSE
+└── README.md
+```
 
-Imported cleaned Excel dataset into Power BI.
+## Tools
 
-Created measures such as Total Revenue and Total Units Sold.
+Python (Pandas), Power BI Desktop, Excel, GitHub.
 
-Built interactive visuals and slicers for better analysis.
+## Author
 
-
-
---Key Dashboard Visuals--
-
-Monthly Revenue Trend: Line chart showing revenue growth over time.
-
-Revenue by Category: Bar chart showing category performance.
-
-Revenue by Payment Method: Donut chart highlighting payment distribution.
-
-Revenue by Location: Comparison of Online vs In-store sales.
-
-Year Filter (Slicer): Dynamically filters all visuals based on selected year.
-
-
-
---Tools & Technologies--
-
-Python: Pandas
-
-Power BI Desktop
-
-Excel: Data source for Power BI
-
-GitHub: For version control and portfolio presentation
-
-
-
---Insights Gained--
-
-Revenue peaks observed during festive months.
-
-Digital Wallets are the most preferred payment method.
-
-Online sales show continuous growth over in-store purchases.
-
-
-
---How to Use--
-
-Open the Sales_Dashboard.pbix file in Power BI Desktop.
-
-Use the Year Slicer to filter visuals dynamically.
-
-Hover on visuals to explore tooltips and details.
-
-View data_cleaning.ipynb 
-
-
-
-Project Structure:
-Sales-Dashboard- /
-
- ├── data_cleaning.ipynb
- 
- ├── retail_store_sales.csv
- 
- ├── retail_store_sales.xlsx
- 
- ├── ReatailStore_Dashboard.pbix
- 
- ├── README.md
-
-Author:
-
-Vedanshi Mesvaniya
-
-Email: mesvaniya.vedanshi@gmail.com
+Vedanshi Mesvaniya  
+mesvaniya.vedanshi@gmail.com
