@@ -1,0 +1,182 @@
+table retail_store_sales
+	lineageTag: f3cf5514-165b-44fc-851d-6f6b7fe6ebd6
+
+	measure 'Total Revenue' = SUM(retail_store_sales[Total Spent])
+		lineageTag: 87a81c60-f766-434c-9d3a-e3934125f429
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Total Unit Sold' = SUM(retail_store_sales[Quantity])
+		formatString: 0
+		lineageTag: 6cb5a52f-7452-49c4-8dc6-7e4d62b9d852
+
+	column 'Transaction ID'
+		dataType: string
+		lineageTag: 4243515c-03e9-4d44-a376-30f5a5a0f8b7
+		summarizeBy: none
+		sourceColumn: Transaction ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Customer ID'
+		dataType: string
+		lineageTag: 503f20bc-2a4a-4c6c-b668-c2a28191e06d
+		summarizeBy: none
+		sourceColumn: Customer ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Category
+		dataType: string
+		lineageTag: feb2776c-90ae-4f40-abaa-850527ba36a4
+		summarizeBy: none
+		sourceColumn: Category
+
+		annotation SummarizationSetBy = Automatic
+
+	column Item
+		dataType: string
+		lineageTag: ba89c3a9-d26b-4af0-88ac-6cbe445739a5
+		summarizeBy: none
+		sourceColumn: Item
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Price Per Unit'
+		dataType: double
+		lineageTag: 2d7a9c30-b798-4b8e-b514-a7cf08554866
+		summarizeBy: sum
+		sourceColumn: Price Per Unit
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Quantity
+		dataType: int64
+		formatString: 0
+		lineageTag: 07394c03-61e7-4eed-9fb0-c5f2bb1eb000
+		summarizeBy: sum
+		sourceColumn: Quantity
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Total Spent'
+		dataType: double
+		lineageTag: e5d26d0f-5453-4a2f-85a6-0f139dfc2734
+		summarizeBy: sum
+		sourceColumn: Total Spent
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Payment Method'
+		dataType: string
+		lineageTag: 1d415e4c-1647-42f6-a2e6-144ba19c52b5
+		summarizeBy: none
+		sourceColumn: Payment Method
+
+		annotation SummarizationSetBy = Automatic
+
+	column Location
+		dataType: string
+		lineageTag: f39355d7-26b5-4113-a5c7-9fdf2cda86c3
+		summarizeBy: none
+		sourceColumn: Location
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Transaction Date'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 74edc370-a8ad-4b91-b029-132545efacbb
+		summarizeBy: none
+		sourceColumn: Transaction Date
+
+		variation Variation
+			isDefault
+			relationship: 2bfe52de-c48e-42d4-a5b2-c7a4cac4ca20
+			defaultHierarchy: LocalDateTable_306f934e-4662-4de5-9515-f1e7963bf525.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Discount Applied'
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 05620f31-6645-4398-aa24-8714fc6a5f34
+		summarizeBy: none
+		sourceColumn: Discount Applied
+
+		annotation SummarizationSetBy = Automatic
+
+	column Year
+		dataType: int64
+		formatString: 0
+		lineageTag: 0c951efa-d892-4253-84e5-3d4b113d1c0d
+		summarizeBy: sum
+		sourceColumn: Year
+
+		annotation SummarizationSetBy = Automatic
+
+	column Month
+		dataType: int64
+		formatString: 0
+		lineageTag: 762eb392-e373-4e2f-ac26-2779727d7dc8
+		summarizeBy: sum
+		sourceColumn: Month
+
+		annotation SummarizationSetBy = Automatic
+
+	column Day
+		dataType: int64
+		formatString: 0
+		lineageTag: 6ccf5528-4c33-4a8a-ad83-00021b45bee2
+		summarizeBy: sum
+		sourceColumn: Day
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Month Name'
+		dataType: string
+		lineageTag: 32cb8677-652c-4006-8e58-cafb95fd33fe
+		summarizeBy: none
+		sourceColumn: Month Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'First Characters'
+		dataType: string
+		lineageTag: 77b8b6fb-7249-4b27-8abb-539ae2bb2cd1
+		summarizeBy: none
+		sourceColumn: First Characters
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Discount Status'
+		dataType: string
+		lineageTag: 4748c9e2-4cf3-472c-b899-999726ef5c1a
+		summarizeBy: none
+		sourceColumn: Discount Status
+
+		annotation SummarizationSetBy = Automatic
+
+	partition retail_store_sales = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents("D:\Projects_On_Run\Sales-Dashboard-\retail_store_sales.xlsx"), null, true),
+				    retail_store_sales_Sheet = Source{[Item="retail_store_sales",Kind="Sheet"]}[Data],
+				    #"Promoted Headers" = Table.PromoteHeaders(retail_store_sales_Sheet, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"Transaction ID", type text}, {"Customer ID", type text}, {"Category", type text}, {"Item", type text}, {"Price Per Unit", type number}, {"Quantity", Int64.Type}, {"Total Spent", type number}, {"Payment Method", type text}, {"Location", type text}, {"Transaction Date", type date}, {"Discount Applied", type logical}, {"Year", Int64.Type}, {"Month", Int64.Type}, {"Day", Int64.Type}}),
+				    #"Inserted Month Name" = Table.AddColumn(#"Changed Type", "Month Name", each Date.MonthName([Transaction Date]), type text),
+				    #"Inserted First Characters" = Table.AddColumn(#"Inserted Month Name", "First Characters", each Text.Start([Month Name], 3), type text)
+				in
+				    #"Inserted First Characters"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
