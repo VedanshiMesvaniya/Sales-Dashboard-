@@ -205,3 +205,7 @@ cython_debug/
 marimo/_static/
 marimo/_lsp/
 __marimo__/
+
+# Power BI local files
+**/.pbi/localSettings.json
+**/.pbi/cache.abf
