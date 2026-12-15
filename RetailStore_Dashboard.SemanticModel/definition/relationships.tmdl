@@ -3,3 +3,7 @@ relationship 2bfe52de-c48e-42d4-a5b2-c7a4cac4ca20
 	fromColumn: retail_store_sales.'Transaction Date'
 	toColumn: LocalDateTable_306f934e-4662-4de5-9515-f1e7963bf525.Date
 
+
+relationship a39de370-4de9-486a-b1fa-61fff2b2b48c
+	fromColumn: retail_store_sales.'Transaction Date'
+	toColumn: DimDate.Date

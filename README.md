@@ -49,7 +49,33 @@ Dates in the CSV are day-month-year.
 - Total revenue and total units cards.
 - Year filter.
 
-A redesign is in progress: data model, theme, and new report pages.
+A redesign is in progress. The data model is done. The new report pages are next.
+
+## Data model (`RetailStore_Dashboard.SemanticModel`)
+
+The report is saved as a Power BI Project (`RetailStore_Dashboard.pbip`), so model and report files are plain text.
+
+- `retail_store_sales`: one row per transaction.
+- `DimDate`: one row per day, from the first to the last transaction date. It is marked as the date table and linked to `Transaction Date`. It has Year, Quarter, Month, and Year Month (sorted by a number key).
+- `Top N Options`: selector values 5, 10, 15 and 20.
+
+## Measures
+
+| Measure | Meaning |
+|---|---|
+| Total Sales | Sum of Total Spent |
+| Total Transactions | Distinct Transaction IDs |
+| Average Transaction Value | Total Sales / transactions with a known Total Spent |
+| Units Sold | Sum of Quantity |
+| Unique Customers | Distinct Customer IDs |
+| Average Selling Price per Unit | Total Sales / Units Sold |
+| Previous Period (Sales, Transactions, and others) | Same period one year earlier. Blank when that period is not in the data |
+| Change % and Change Label | Change versus the same period last year. Blank when there is no valid comparison |
+| Sales Share % | Share of sales inside the current filters |
+| Item Sales Rank, Selected Top N | Rank of an item and the chosen Top N size |
+| Top Category / Item / Payment Method / Location Insight | Short text for the top value in the current filters |
+
+Rows with unknown quantity and total are not part of sales, units or average transaction value.
 
 To apply the new colors, open the report and select **View > Themes > Browse for themes**, then choose `theme/sales_theme.json`.
 
@@ -70,6 +96,9 @@ Sales-Dashboard-/
 ├── retail_store_sales.xlsx      # Cleaned data used by Power BI
 ├── archive.zip                  # Copy of the raw data
 ├── RetailStore_Dashboard.pbix   # Power BI report
+├── RetailStore_Dashboard.pbip           # Power BI project file
+├── RetailStore_Dashboard.Report/        # Report pages and visuals (text files)
+├── RetailStore_Dashboard.SemanticModel/ # Data model, tables and measures (text files)
 ├── theme/sales_theme.json       # Power BI colors and fonts
 ├── LICENSE
 └── README.md

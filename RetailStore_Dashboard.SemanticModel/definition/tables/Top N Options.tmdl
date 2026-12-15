@@ -1,0 +1,19 @@
+table 'Top N Options'
+	lineageTag: 05e5b282-d409-4bd7-a325-3bc946d452df
+
+	column Value
+		dataType: int64
+		formatString: 0
+		lineageTag: cf87c23d-074e-4e6a-b4c0-8d29d0c6792f
+		summarizeBy: sum
+		sourceColumn: [Value]
+
+		annotation SummarizationSetBy = Automatic
+
+	measure 'Selected Top N' = SELECTEDVALUE ( 'Top N Options'[Value], 10 )
+		formatString: 0
+		lineageTag: d15798c8-e4ec-4aa3-89ce-03236287440d
+
+	partition 'Top N Options' = calculated
+		mode: import
+		source = GENERATESERIES ( 5, 20, 5 )

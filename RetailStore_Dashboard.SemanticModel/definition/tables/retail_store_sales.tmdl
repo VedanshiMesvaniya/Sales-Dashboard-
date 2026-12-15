@@ -10,6 +10,272 @@ table retail_store_sales
 		formatString: 0
 		lineageTag: 6cb5a52f-7452-49c4-8dc6-7e4d62b9d852
 
+	/// Sum of Total Spent. Rows with unknown quantity and total are not included.
+	measure 'Total Sales' = SUM ( retail_store_sales[Total Spent] )
+		formatString: \$#,0
+		displayFolder: KPIs
+		lineageTag: 78187892-cb95-4184-8227-04e12d990940
+
+	/// Distinct Transaction IDs. Each ID appears once in the data.
+	measure 'Total Transactions' = DISTINCTCOUNT ( retail_store_sales[Transaction ID] )
+		formatString: #,0
+		displayFolder: KPIs
+		lineageTag: 416f7888-21c1-46cd-bb44-db198f769708
+
+	/// Transactions where Total Spent is known. Used for Average Transaction Value.
+	measure 'Transactions with Known Sales' =
+			CALCULATE ( DISTINCTCOUNT ( retail_store_sales[Transaction ID] ), retail_store_sales[Total Spent] <> BLANK () )
+		formatString: #,0
+		displayFolder: KPIs
+		lineageTag: 6534f920-a736-4616-9391-368cfcf37b50
+
+	measure 'Units Sold' = SUM ( retail_store_sales[Quantity] )
+		formatString: #,0
+		displayFolder: KPIs
+		lineageTag: 046eaaff-6af9-4ff0-8f63-ac338e13b617
+
+	measure 'Unique Customers' = DISTINCTCOUNT ( retail_store_sales[Customer ID] )
+		formatString: #,0
+		displayFolder: KPIs
+		lineageTag: b45895fa-c560-47bb-9e0e-ed230ed750b2
+
+	/// Total Sales divided by transactions with a known Total Spent.
+	measure 'Average Transaction Value' = DIVIDE ( [Total Sales], [Transactions with Known Sales] )
+		formatString: \$#,0.00
+		displayFolder: KPIs
+		lineageTag: 8a10e0e0-baa6-4c9b-bb47-3a36f5487944
+
+	measure 'Average Selling Price per Unit' = DIVIDE ( [Total Sales], [Units Sold] )
+		formatString: \$#,0.00
+		displayFolder: KPIs
+		lineageTag: 226be231-74a1-484d-a619-f51f63f36ad4
+
+	/// Share of sales inside the current filters.
+	measure 'Sales Share %' = DIVIDE ( [Total Sales], CALCULATE ( [Total Sales], ALLSELECTED () ) )
+		formatString: 0.0%
+		displayFolder: KPIs
+		lineageTag: 4329ce6b-492d-4849-b174-aa41a85d479c
+
+	/// True when the same period one year earlier exists in the data.
+	measure 'Has Previous Period' =
+			VAR FirstDate = CALCULATE ( MIN ( DimDate[Date] ), ALL ( DimDate ) )
+			VAR SelectedStart = MIN ( DimDate[Date] )
+			RETURN
+			    IF ( ISBLANK ( SelectedStart ), FALSE (), EDATE ( SelectedStart, -12 ) >= FirstDate )
+		isHidden
+		displayFolder: Comparison
+		lineageTag: 531f63a0-ed69-4747-a51b-863d606abdef
+
+	/// Same period one year earlier. Blank when no earlier period exists.
+	measure 'Previous Period Sales' =
+			IF (
+			    [Has Previous Period],
+			    CALCULATE ( [Total Sales], SAMEPERIODLASTYEAR ( DimDate[Date] ) )
+			)
+		formatString: \$#,0
+		displayFolder: Comparison
+		lineageTag: 837a917b-ea96-434e-8108-4443ef2836ec
+
+	/// Change versus the same period one year earlier. Blank when there is no valid comparison.
+	measure 'Sales Change %' = DIVIDE ( [Total Sales] - [Previous Period Sales], [Previous Period Sales] )
+		formatString: 0.0%
+		displayFolder: Comparison
+		lineageTag: 7d2640c0-4865-4cca-a375-844e5ebd58e0
+
+	measure 'Sales Change Label' =
+			VAR Change = [Sales Change %]
+			RETURN
+			    IF (
+			        ISBLANK ( Change ),
+			        "No comparison for this period",
+			        IF ( Change >= 0, "▲ ", "▼ " ) & FORMAT ( ABS ( Change ), "0.0%" ) & " vs same period last year"
+			    )
+		displayFolder: Comparison
+		lineageTag: d7405235-c580-423b-9aee-2e8047e6061c
+
+	/// Same period one year earlier. Blank when no earlier period exists.
+	measure 'Previous Period Transactions' =
+			IF (
+			    [Has Previous Period],
+			    CALCULATE ( [Total Transactions], SAMEPERIODLASTYEAR ( DimDate[Date] ) )
+			)
+		formatString: #,0
+		displayFolder: Comparison
+		lineageTag: 30670c28-8d6f-491a-b0b6-2b02c7356b97
+
+	/// Change versus the same period one year earlier. Blank when there is no valid comparison.
+	measure 'Transactions Change %' =
+			DIVIDE ( [Total Transactions] - [Previous Period Transactions], [Previous Period Transactions] )
+		formatString: 0.0%
+		displayFolder: Comparison
+		lineageTag: 954ecbd2-037c-48e0-8238-0282270ae408
+
+	measure 'Transactions Change Label' =
+			VAR Change = [Transactions Change %]
+			RETURN
+			    IF (
+			        ISBLANK ( Change ),
+			        "No comparison for this period",
+			        IF ( Change >= 0, "▲ ", "▼ " ) & FORMAT ( ABS ( Change ), "0.0%" ) & " vs same period last year"
+			    )
+		displayFolder: Comparison
+		lineageTag: 95ca3e47-288a-4fff-b360-d537cbf0f08c
+
+	/// Same period one year earlier. Blank when no earlier period exists.
+	measure 'Previous Period Average Transaction Value' =
+			IF (
+			    [Has Previous Period],
+			    CALCULATE ( [Average Transaction Value], SAMEPERIODLASTYEAR ( DimDate[Date] ) )
+			)
+		formatString: \$#,0.00
+		displayFolder: Comparison
+		lineageTag: 060d9dc0-34b0-49eb-809b-393e0c686a90
+
+	/// Change versus the same period one year earlier. Blank when there is no valid comparison.
+	measure 'Average Transaction Value Change %' =
+			DIVIDE ( [Average Transaction Value] - [Previous Period Average Transaction Value], [Previous Period Average Transaction Value] )
+		formatString: 0.0%
+		displayFolder: Comparison
+		lineageTag: 8f117fe9-2f3a-4158-b54b-515c1ffedfba
+
+	measure 'Average Transaction Value Change Label' =
+			VAR Change = [Average Transaction Value Change %]
+			RETURN
+			    IF (
+			        ISBLANK ( Change ),
+			        "No comparison for this period",
+			        IF ( Change >= 0, "▲ ", "▼ " ) & FORMAT ( ABS ( Change ), "0.0%" ) & " vs same period last year"
+			    )
+		displayFolder: Comparison
+		lineageTag: bbc6d9fc-d4bf-4c96-ba00-2a9b8ca5fb9c
+
+	/// Same period one year earlier. Blank when no earlier period exists.
+	measure 'Previous Period Units' =
+			IF (
+			    [Has Previous Period],
+			    CALCULATE ( [Units Sold], SAMEPERIODLASTYEAR ( DimDate[Date] ) )
+			)
+		formatString: #,0
+		displayFolder: Comparison
+		lineageTag: 3f28086e-8204-48a2-8fdc-63e51ab781db
+
+	/// Change versus the same period one year earlier. Blank when there is no valid comparison.
+	measure 'Units Change %' = DIVIDE ( [Units Sold] - [Previous Period Units], [Previous Period Units] )
+		formatString: 0.0%
+		displayFolder: Comparison
+		lineageTag: bee2e930-342c-4112-8df6-600577ec0fd9
+
+	measure 'Units Change Label' =
+			VAR Change = [Units Change %]
+			RETURN
+			    IF (
+			        ISBLANK ( Change ),
+			        "No comparison for this period",
+			        IF ( Change >= 0, "▲ ", "▼ " ) & FORMAT ( ABS ( Change ), "0.0%" ) & " vs same period last year"
+			    )
+		displayFolder: Comparison
+		lineageTag: 229acf0f-1f1c-48bd-8980-76ddae619a3a
+
+	/// Same period one year earlier. Blank when no earlier period exists.
+	measure 'Previous Period Customers' =
+			IF (
+			    [Has Previous Period],
+			    CALCULATE ( [Unique Customers], SAMEPERIODLASTYEAR ( DimDate[Date] ) )
+			)
+		formatString: #,0
+		displayFolder: Comparison
+		lineageTag: c1d3e82d-7796-4e46-a153-6abfde50a6da
+
+	/// Change versus the same period one year earlier. Blank when there is no valid comparison.
+	measure 'Customers Change %' = DIVIDE ( [Unique Customers] - [Previous Period Customers], [Previous Period Customers] )
+		formatString: 0.0%
+		displayFolder: Comparison
+		lineageTag: eced9c25-7208-47a9-9db8-ecb1827b28b4
+
+	measure 'Customers Change Label' =
+			VAR Change = [Customers Change %]
+			RETURN
+			    IF (
+			        ISBLANK ( Change ),
+			        "No comparison for this period",
+			        IF ( Change >= 0, "▲ ", "▼ " ) & FORMAT ( ABS ( Change ), "0.0%" ) & " vs same period last year"
+			    )
+		displayFolder: Comparison
+		lineageTag: 5681bf1c-2e8b-4456-99dc-3fdc86146ad5
+
+	measure 'Reporting Period' =
+			IF (
+			    ISBLANK ( MIN ( DimDate[Date] ) ),
+			    "No data",
+			    FORMAT ( MIN ( DimDate[Date] ), "d mmm yyyy" ) & " to " & FORMAT ( MAX ( DimDate[Date] ), "d mmm yyyy" )
+			)
+		displayFolder: Labels
+		lineageTag: 6226c890-ad26-4072-8175-1b5444daded7
+
+	/// Rank of an item by Total Sales inside the current filters.
+	measure 'Item Sales Rank' = RANKX ( ALLSELECTED ( retail_store_sales[Item] ), [Total Sales], , DESC, DENSE )
+		formatString: 0
+		displayFolder: Ranking
+		lineageTag: 4434eb1d-794a-462b-ac85-667f7b08df54
+
+	/// Total Sales shown only for items ranked inside the selected Top N.
+	measure 'Total Sales (Top N Items)' = IF ( [Item Sales Rank] <= [Selected Top N], [Total Sales] )
+		formatString: \$#,0
+		displayFolder: Ranking
+		lineageTag: 59207c6d-4ea3-44c6-8e51-8eedfdc4c891
+
+	measure 'Top Category Insight' =
+			VAR TopRow = TOPN ( 1, VALUES ( retail_store_sales[Category] ), [Total Sales], DESC )
+			VAR TopName = MAXX ( TopRow, retail_store_sales[Category] )
+			VAR TopSales = CALCULATE ( [Total Sales], TopRow )
+			RETURN
+			    IF (
+			        ISBLANK ( TopName ),
+			        "No data for the selected filters",
+			        "Top category: " & TopName & " (" & FORMAT ( DIVIDE ( TopSales, [Total Sales] ), "0.0%" ) & " of sales)"
+			    )
+		displayFolder: Insights
+		lineageTag: 3d559d77-9b8e-44cc-b3f7-5fa559f39657
+
+	measure 'Top Item Insight' =
+			VAR TopRow = TOPN ( 1, VALUES ( retail_store_sales[Item] ), [Total Sales], DESC )
+			VAR TopName = MAXX ( TopRow, retail_store_sales[Item] )
+			VAR TopSales = CALCULATE ( [Total Sales], TopRow )
+			RETURN
+			    IF (
+			        ISBLANK ( TopName ),
+			        "No data for the selected filters",
+			        "Top item: " & TopName & " (" & FORMAT ( DIVIDE ( TopSales, [Total Sales] ), "0.0%" ) & " of sales)"
+			    )
+		displayFolder: Insights
+		lineageTag: 920c98ae-0502-4efa-aa81-9cfc498e7e4d
+
+	measure 'Top Payment Method Insight' =
+			VAR TopRow = TOPN ( 1, VALUES ( retail_store_sales[Payment Method] ), [Total Sales], DESC )
+			VAR TopName = MAXX ( TopRow, retail_store_sales[Payment Method] )
+			VAR TopSales = CALCULATE ( [Total Sales], TopRow )
+			RETURN
+			    IF (
+			        ISBLANK ( TopName ),
+			        "No data for the selected filters",
+			        "Top payment method: " & TopName & " (" & FORMAT ( DIVIDE ( TopSales, [Total Sales] ), "0.0%" ) & " of sales)"
+			    )
+		displayFolder: Insights
+		lineageTag: 35d70505-8b44-4900-9f6f-8f31c53c8d97
+
+	measure 'Top Location Insight' =
+			VAR TopRow = TOPN ( 1, VALUES ( retail_store_sales[Location] ), [Total Sales], DESC )
+			VAR TopName = MAXX ( TopRow, retail_store_sales[Location] )
+			VAR TopSales = CALCULATE ( [Total Sales], TopRow )
+			RETURN
+			    IF (
+			        ISBLANK ( TopName ),
+			        "No data for the selected filters",
+			        "Top location: " & TopName & " (" & FORMAT ( DIVIDE ( TopSales, [Total Sales] ), "0.0%" ) & " of sales)"
+			    )
+		displayFolder: Insights
+		lineageTag: 2c44523d-128c-4b38-9c52-19e220003abb
+
 	column 'Transaction ID'
 		dataType: string
 		lineageTag: 4243515c-03e9-4d44-a376-30f5a5a0f8b7
@@ -88,6 +354,7 @@ table retail_store_sales
 		annotation SummarizationSetBy = Automatic
 
 	column 'Transaction Date'
+		isHidden
 		dataType: dateTime
 		formatString: Long Date
 		lineageTag: 74edc370-a8ad-4b91-b029-132545efacbb
@@ -113,6 +380,7 @@ table retail_store_sales
 		annotation SummarizationSetBy = Automatic
 
 	column Year
+		isHidden
 		dataType: int64
 		formatString: 0
 		lineageTag: 0c951efa-d892-4253-84e5-3d4b113d1c0d
@@ -122,6 +390,7 @@ table retail_store_sales
 		annotation SummarizationSetBy = Automatic
 
 	column Month
+		isHidden
 		dataType: int64
 		formatString: 0
 		lineageTag: 762eb392-e373-4e2f-ac26-2779727d7dc8
@@ -131,6 +400,7 @@ table retail_store_sales
 		annotation SummarizationSetBy = Automatic
 
 	column Day
+		isHidden
 		dataType: int64
 		formatString: 0
 		lineageTag: 6ccf5528-4c33-4a8a-ad83-00021b45bee2
@@ -140,6 +410,7 @@ table retail_store_sales
 		annotation SummarizationSetBy = Automatic
 
 	column 'Month Name'
+		isHidden
 		dataType: string
 		lineageTag: 32cb8677-652c-4006-8e58-cafb95fd33fe
 		summarizeBy: none
@@ -148,6 +419,7 @@ table retail_store_sales
 		annotation SummarizationSetBy = Automatic
 
 	column 'First Characters'
+		isHidden
 		dataType: string
 		lineageTag: 77b8b6fb-7249-4b27-8abb-539ae2bb2cd1
 		summarizeBy: none

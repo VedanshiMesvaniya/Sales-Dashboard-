@@ -13,6 +13,8 @@ annotation PBI_QueryOrder = ["retail_store_sales"]
 annotation PBI_ProTooling = ["DevMode"]
 
 ref table retail_store_sales
+ref table DimDate
+ref table 'Top N Options'
 ref table DateTableTemplate_9bc6844b-5760-4303-ac73-b5807817bb6a
 ref table LocalDateTable_306f934e-4662-4de5-9515-f1e7963bf525
 

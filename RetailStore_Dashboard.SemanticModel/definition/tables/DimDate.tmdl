@@ -1,0 +1,81 @@
+table DimDate
+	dataCategory: Time
+	lineageTag: dd9f02b2-23a5-4bd2-962a-0cc7355b20ef
+
+	column Date
+		dataType: dateTime
+		isKey
+		formatString: dd mmm yyyy
+		lineageTag: 2c82bd52-cd9f-4a33-aa06-55e5e178c919
+		summarizeBy: none
+		sourceColumn: [Date]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Year = YEAR ( [Date] )
+		dataType: int64
+		formatString: 0
+		lineageTag: 62d67bcc-e9e5-42fe-b60f-f962f1731c4d
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Quarter Number' = QUARTER ( [Date] )
+		dataType: int64
+		formatString: 0
+		lineageTag: 5e35d081-507a-45fc-9a73-20400cbf0bc6
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column Quarter = "Q" & QUARTER ( [Date] )
+		dataType: string
+		lineageTag: a51a6cc7-18ab-455d-8073-852e4a45f21a
+		sortByColumn: 'Quarter Number'
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Month Number' = MONTH ( [Date] )
+		dataType: int64
+		formatString: 0
+		lineageTag: a7b57c81-01fe-468f-8586-ec24180640e4
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Month Name' = FORMAT ( [Date], "mmmm" )
+		dataType: string
+		lineageTag: 7db2448f-90f0-4ab3-a0b3-3d5c943c4dc7
+		sortByColumn: 'Month Number'
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Month Short' = FORMAT ( [Date], "mmm" )
+		dataType: string
+		lineageTag: 6247269e-d439-4421-a808-a187c3f80bc2
+		sortByColumn: 'Month Number'
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Year Month Key' = YEAR ( [Date] ) * 100 + MONTH ( [Date] )
+		dataType: int64
+		formatString: 0
+		lineageTag: cfe9ad18-97d0-48d9-b92a-25c3810ad5e6
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Year Month' = FORMAT ( [Date], "mmm yyyy" )
+		dataType: string
+		lineageTag: 5ee73b20-0f1d-47a4-bb72-44bdaecee6eb
+		sortByColumn: 'Year Month Key'
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DimDate = calculated
+		mode: import
+		source = CALENDAR ( MIN ( retail_store_sales[Transaction Date] ), MAX ( retail_store_sales[Transaction Date] ) )
