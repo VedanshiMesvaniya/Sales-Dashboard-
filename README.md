@@ -42,14 +42,19 @@ Dates in the CSV are day-month-year.
 - Butchers is the top category by revenue (208,118).
 - Item_25_FUR is the top item by revenue (25,625).
 
-## Current report (`RetailStore_Dashboard.pbix`)
+## Report pages
 
-- Monthly revenue trend. It adds the same month of all years together.
-- Revenue by category, payment method and channel.
-- Total revenue and total units cards.
-- Year filter.
+**Sales Overview** (done, needs a check in Power BI)
 
-A redesign is in progress. The data model is done. The new report pages are next.
+- Header with date range, category, location and payment method filters, and a Reset filters button.
+- Five KPI cards: Total Sales, Total Transactions, Average Transaction Value, Units Sold, Unique Customers. Each shows the change versus the same period last year.
+- Monthly sales line chart: current period and the same period last year.
+- Bar charts: sales by category, by location (Online / In-store), by payment method, and top items (Top N selector: 5, 10, 15, 20).
+- Three insight lines that change with the filters.
+
+**Product & Category Analysis** and **Customer & Discounts**: planned.
+
+The data model and Sales Overview page are done. The other pages are next.
 
 ## Data model (`RetailStore_Dashboard.SemanticModel`)
 
