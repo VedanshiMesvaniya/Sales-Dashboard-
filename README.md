@@ -44,7 +44,9 @@ Dates in the CSV are day-month-year.
 
 ## Report pages
 
-**Sales Overview** (done, needs a check in Power BI)
+![Sales Overview page](docs/images/sales_overview.png)
+
+**Sales Overview** (done)
 
 - Header with date range, category, location and payment method filters, and a Reset filters button.
 - Five KPI cards: Total Sales, Total Transactions, Average Transaction Value, Units Sold, Unique Customers. Each shows the change versus the same period last year.
@@ -105,6 +107,7 @@ Sales-Dashboard-/
 ├── RetailStore_Dashboard.Report/        # Report pages and visuals (text files)
 ├── RetailStore_Dashboard.SemanticModel/ # Data model, tables and measures (text files)
 ├── theme/sales_theme.json       # Power BI colors and fonts
+├── docs/images/                 # Report screenshots
 ├── LICENSE
 └── README.md
 ```
