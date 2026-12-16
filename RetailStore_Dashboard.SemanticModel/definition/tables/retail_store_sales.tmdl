@@ -58,11 +58,10 @@ table retail_store_sales
 
 	/// True when the same period one year earlier exists in the data.
 	measure 'Has Previous Period' =
-			VAR FirstDate = CALCULATE ( MIN ( DimDate[Date] ), ALL ( DimDate ) )
 			VAR SelectedStart = MIN ( DimDate[Date] )
+			VAR DataStart = CALCULATE ( MIN ( DimDate[Date] ), REMOVEFILTERS ( DimDate ) )
 			RETURN
-			    IF ( ISBLANK ( SelectedStart ), FALSE (), EDATE ( SelectedStart, -12 ) >= FirstDate )
-		isHidden
+			    IF ( ISBLANK ( SelectedStart ), FALSE (), EDATE ( SelectedStart, -12 ) >= DataStart )
 		displayFolder: Comparison
 		lineageTag: 531f63a0-ed69-4747-a51b-863d606abdef
 
